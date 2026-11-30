@@ -19,7 +19,7 @@ export default function Onboarding() {
 
   function finish() {
     update((d, f) => {
-      d.player = { id: uid(), nickname: nick.trim() || 'あなた', createdAt: nowIso(d), goals, premiumDemo: false };
+      d.player = { id: uid(), nickname: nick.trim(), createdAt: nowIso(d), goals, premiumDemo: false };
       d.pet.name = name.trim() || 'るう';
       // はじめは「小さい版」から。あとで大きさを変えられる
       d.tasks = tasks.map((id) => {
@@ -59,6 +59,7 @@ export default function Onboarding() {
           <img className="ob-luu sm" src={spriteUrl('g_lookup')} alt="" />
           <h2>あなたのことは、なんて呼べばいい？</h2>
           <input autoFocus value={nick} onChange={(e) => setNick(e.target.value)} placeholder="ニックネーム" maxLength={12} />
+          <p className="muted small">空のままでも大丈夫。あとから変えられます</p>
           <button className="btn primary block" onClick={() => setStep(2)}>
             つぎへ
           </button>

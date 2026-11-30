@@ -111,6 +111,8 @@ export function migrate(s: GameState): GameState {
           if (p.found) delete p.found[gone];
         }
       }
+      // v0.14: 名前が空のときに入れていた「あなた」をやめ、空に戻す（るうは名前で呼ばなくなる）
+      if (s.player?.nickname === 'あなた') s.player.nickname = '';
       // v0.4: 複数のるう。1匹目に id・色・その子のみつけたもの帳を補う
       if (s.pet && !s.pet.found) s.pet.found = { ...(s.discovered ?? {}) };
       if (!s.sky) (s as GameState).sky = { stars: [], names: {} };

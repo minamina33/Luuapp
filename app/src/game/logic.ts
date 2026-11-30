@@ -236,15 +236,15 @@ function onStage(s: GameState, f: Feedback, st: number) {
   const newToy = s.pet.id === 'pet1' ? (STAGE_GIFTS[st] ?? []).map((id) => item(id)).find((i) => i.category === 'toy') : undefined;
   const note = [newFood && `ごはんに「${newFood.label}」`, newToy && `あそびに「${newToy.title}」`].filter(Boolean).join('、');
   // 成長の朝には、ちょっとした「はじめて」が起きる
-  const you = s.player?.nickname || 'あなた';
+  const you = s.player?.nickname ?? '';
   const { main } = personalityTop(s);
   const TITLE: Record<number, string> = {
-    2: `「……${you}！」`,
+    2: you ? `「……${you}！」` : '「……いっしょ！」',
     3: `${s.pet.name}が、ひとりで窓の外を見ている…`,
     4: `${s.pet.name}から、手紙がとどいた`,
   };
   const STORY: Record<number, string> = {
-    2: `${s.pet.name}が、はじめてことばをしゃべった！さいしょのことばは、${you}の名前だったよ。`,
+    2: `${s.pet.name}が、はじめてことばをしゃべった！${you ? `さいしょのことばは、${you}の名前だったよ。` : 'さいしょのことばは「いっしょ」だったよ。'}`,
     3: `「あっちにも、いってみたい」だって。${main ? `${s.pet.name}は「${TOKUI[main]}」がすきな子に育ってきたみたい。` : ''}`,
     4: `「いつもそばにいてくれて、ありがとう。これからも、いっしょにいようね。」${s.pet.name}は、おとなになったよ。`,
   };
@@ -469,7 +469,7 @@ export function lightStar(s: GameState, f: Feedback, day: string): string | null
   const cur = [...cs].reverse().find((c) => c.lit > 0)!;
   if (cur.done) {
     s.album.push({ id: uid(), at: nowIso(s), kind: 'gift', title: `${y}年の星座 その${cur.index + 1}ができた` });
-    f.events.push({ kind: 'constellation', title: '星座ができた！', sub: `{you}が続けてきたタスクが、夜空でつながったよ。名前をつけてあげよう`.replace('{you}', s.player?.nickname || 'あなた') });
+    f.events.push({ kind: 'constellation', title: '星座ができた！', sub: withYou(`{you}が続けてきたタスクが、夜空でつながったよ。名前をつけてあげよう`, s.player?.nickname ?? '', s.pet.name) });
     return '⭐ {you}がタスクをがんばってくれたから、夜空に星がひとつ灯って……星座が完成したよ！';
   }
   return `⭐ {you}がタスクをがんばってくれたから、夜空に星がひとつ増えたよ（星座まであと${cur.total - cur.lit}こ）。`;
@@ -542,9 +542,10 @@ export function rollAdventure(s: GameState, session: SleepSession): AdventureRes
   const me = s.pet.name;
   const areaName = AREA_INFO[area].name;
   const notes: string[] = [];
-  if (has('wind')) notes.push(area === 'moonLake' ? `🍃 ${you}の深呼吸のおかげで、静かな${areaName}でゆっくりできたよ。` : `🍃 ${you}の深呼吸のおかげで、心地いい風の中を歩けたよ。`);
-  if (has('shoes')) notes.push(farther === area ? `👟 くつのおまもりで、いつもは行けない${areaName}まで足をのばせたよ！` : `👟 ${you}が体を動かしてくれたから、${me}もいつもより遠くまで歩けたよ。`);
-  if (has('words')) notes.push(`📜 ${you}の日記のことばを、${me}も持っていったよ。`);
+  // {you} のまま入れて、あとで withYou で名前（なければ呼びかけない言い方）にする
+  if (has('wind')) notes.push(area === 'moonLake' ? `🍃 {you}の深呼吸のおかげで、静かな${areaName}でゆっくりできたよ。` : '🍃 {you}の深呼吸のおかげで、心地いい風の中を歩けたよ。');
+  if (has('shoes')) notes.push(farther === area ? `👟 くつのおまもりで、いつもは行けない${areaName}まで足をのばせたよ！` : '👟 {you}が体を動かしてくれたから、{me}もいつもより遠くまで歩けたよ。');
+  if (has('words')) notes.push('📜 {you}の日記のことばを、{me}も持っていったよ。');
   if (has('heart')) notes.push(`💗 ${heartLine(s.moods.filter((m) => dayKey(m.at) === dayKey(session.startedAt)).pop()?.value ?? null)}`);
   let story = storyFor(area, main, s.pet.name, it.title, s.player?.nickname);
   if (has('words')) story += '\n' + (WORDS_LINES[area] ?? WORDS_LINES.flowerForest);

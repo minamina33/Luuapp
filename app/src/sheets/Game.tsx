@@ -581,7 +581,8 @@ export function SettingsSheet() {
         className="btn soft block"
         onClick={() => {
           update((d) => {
-            if (d.player) d.player.nickname = nick.trim() || d.player.nickname;
+            // ニックネームは空にもできる（空なら、るうは名前で呼ばない）
+            if (d.player) d.player.nickname = nick.trim();
             d.pet.name = name.trim() || d.pet.name;
           });
           toast('保存したよ');
