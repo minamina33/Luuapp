@@ -680,6 +680,15 @@ export function SettingsSheet() {
         <a className="small" href={SUPPORT_LINK.url} target="_blank" rel="noreferrer">
           {SUPPORT_LINK.label}
         </a>
+        <p className="small">
+          <a href="./terms.html" target="_blank" rel="noreferrer">
+            利用規約
+          </a>
+          ・
+          <a href="./privacy.html" target="_blank" rel="noreferrer">
+            プライバシーポリシー
+          </a>
+        </p>
       </div>
 
       <button

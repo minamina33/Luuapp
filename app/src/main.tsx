@@ -29,6 +29,15 @@ if ('serviceWorker' in navigator && import.meta.env.PROD && !Capacitor.isNativeP
   });
 }
 
+// ホーム画面から開いているときは、ブラウザに「記録を消さないで」とお願いする
+// （ふつうのブラウザでは、はじめの画面の最後のボタンで一度だけお願いする：Onboarding.tsx）
+try {
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
+  if (standalone) navigator.storage?.persist?.().catch(() => {});
+} catch {
+  /* ignore */
+}
+
 // 起動画面：かわいく見せるため最低1.6秒は表示してから、ふわっと消す
 {
   const el = document.getElementById('splash');

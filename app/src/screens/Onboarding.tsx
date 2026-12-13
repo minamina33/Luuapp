@@ -31,6 +31,12 @@ export default function Onboarding() {
       giftOnce(d, f, 'gift:hello', 'col_hello', 'はじめましてのおみやげ', `${d.pet.name}が「よろしくね」って持ってきてくれたよ`);
       seasonCheck(d, f);
     });
+    // ブラウザに「この記録は消さないで」とお願いする（使えない環境では何もしない）
+    try {
+      navigator.storage?.persist?.().catch(() => {});
+    } catch {
+      /* ignore */
+    }
   }
 
   return (
@@ -172,6 +178,16 @@ export default function Onboarding() {
                   相談窓口の一覧
                 </a>
                 ）。
+              </li>
+              <li>
+                <a href="./terms.html" target="_blank" rel="noreferrer">
+                  利用規約
+                </a>
+                と
+                <a href="./privacy.html" target="_blank" rel="noreferrer">
+                  プライバシーポリシー
+                </a>
+                も読んでね。13歳以上の方が対象です。
               </li>
             </ul>
             <label className="agree">

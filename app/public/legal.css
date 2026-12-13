@@ -1,0 +1,22 @@
+/* 利用規約・プライバシーポリシー用（アプリと同じやわらかい色） */
+:root { color-scheme: light; }
+body {
+  margin: 0;
+  background: #fde9e1;
+  color: #5c4339;
+  font-family: 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  line-height: 1.8;
+  -webkit-text-size-adjust: 100%;
+}
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: max(24px, env(safe-area-inset-top)) 16px max(40px, env(safe-area-inset-bottom));
+}
+h1 { font-size: 24px; margin: 8px 0 12px; }
+h2 { font-size: 17px; margin: 28px 0 6px; }
+p, li { font-size: 15px; }
+ul { padding-left: 1.3em; }
+.lead { background: #fff8f3; border-radius: 14px; padding: 12px 14px; }
+.date { margin-top: 32px; font-size: 13px; opacity: .75; }
+a { color: #c2605a; }
