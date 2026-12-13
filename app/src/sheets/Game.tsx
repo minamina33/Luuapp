@@ -11,6 +11,7 @@ import { AREA_INFO, BOND_THRESHOLDS, EXCHANGE_STARS, PERSONALITY_NAMES, PREMIUM_
 import { CATEGORY_NAMES, item, ITEMS, KIND_NAMES, SLOT_NAMES } from '../data/items';
 import { recipeFor, RECIPES } from '../data/recipes';
 import { SUPPORT_LINK } from '../data/content';
+import { LegalLinks } from '../components/Legal';
 import {
   addBond,
   currentSleep,
@@ -681,13 +682,7 @@ export function SettingsSheet() {
           {SUPPORT_LINK.label}
         </a>
         <p className="small">
-          <a href="./terms.html" target="_blank" rel="noreferrer">
-            利用規約
-          </a>
-          ・
-          <a href="./privacy.html" target="_blank" rel="noreferrer">
-            プライバシーポリシー
-          </a>
+          <LegalLinks />
         </p>
       </div>
 

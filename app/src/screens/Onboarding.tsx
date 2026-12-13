@@ -5,6 +5,7 @@ import { GOALS, HABIT_MAP, suggestHabits, WHEN_NAMES, SUPPORT_LINK } from '../da
 import { MAX_TASKS } from '../config';
 import { giftOnce, nowIso, seasonCheck, uid, welcome } from '../game/logic';
 import { sound } from '../sound';
+import { LegalLinks } from '../components/Legal';
 
 export default function Onboarding() {
   const { update } = useGame();
@@ -180,13 +181,7 @@ export default function Onboarding() {
                 ）。
               </li>
               <li>
-                <a href="./terms.html" target="_blank" rel="noreferrer">
-                  利用規約
-                </a>
-                と
-                <a href="./privacy.html" target="_blank" rel="noreferrer">
-                  プライバシーポリシー
-                </a>
+                <LegalLinks sep="と" />
                 も読んでね。13歳以上の方が対象です。
               </li>
             </ul>
