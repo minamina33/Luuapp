@@ -4121,6 +4121,20 @@ a.btn {
   text-decoration: none;
   color: inherit;
   box-shadow: 0 2px 8px rgba(150, 100, 80, 0.1);
+  /* ボタンにしたので、ボタンの見た目の初期値を消す */
+  width: 100%;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+/* 電話をかける前の確認。ロック画面の中からでも、画面いっぱいに出す */
+.call-confirm {
+  position: fixed;
+  z-index: 200;
+}
+.call-confirm .hl-tel {
+  margin: 6px 0 2px;
 }
 .hl-name {
   font-weight: 700;
