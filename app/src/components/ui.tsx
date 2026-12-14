@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import type { MoodValue } from '../types';
 import { useGame } from '../game/store';
 
@@ -75,22 +76,34 @@ export function Sheet({
   );
 }
 
+/**
+ * 確認ダイアログなどを、アプリの枠（.app）のいちばん上に出す。
+ * シートの中（スクロールする場所）にそのまま置くと、スクロールした分だけずれて、
+ * 画面の外に出てしまう（下のほうのボタンを押すと、確認が見えない）ため。
+ */
+export function OnTop({ children }: { children: React.ReactNode }) {
+  const host = document.querySelector('.app') ?? document.body;
+  return createPortal(children, host);
+}
+
 /** 画面内の確認ダイアログ（ブラウザの confirm は使わない） */
 export function Confirm({ text, ok, cancel, okLabel = 'OK', danger }: { text: React.ReactNode; ok: () => void; cancel: () => void; okLabel?: string; danger?: boolean }) {
   return (
-    <div className="sheet-backdrop center" onClick={cancel}>
-      <div className="dialog" onClick={(e) => e.stopPropagation()}>
-        <div className="dialog-text">{text}</div>
-        <div className="row gap">
-          <button className="btn ghost" onClick={cancel}>
-            やめる
-          </button>
-          <button className={`btn ${danger ? 'danger' : 'primary'}`} onClick={ok}>
-            {okLabel}
-          </button>
+    <OnTop>
+      <div className="sheet-backdrop center" onClick={cancel}>
+        <div className="dialog" onClick={(e) => e.stopPropagation()}>
+          <div className="dialog-text">{text}</div>
+          <div className="row gap">
+            <button className="btn ghost" onClick={cancel}>
+              やめる
+            </button>
+            <button className={`btn ${danger ? 'danger' : 'primary'}`} onClick={ok}>
+              {okLabel}
+            </button>
+          </div>
         </div>
       </div>
-    </div>
+    </OnTop>
   );
 }
 

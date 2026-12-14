@@ -4128,9 +4128,8 @@ a.btn {
   text-align: left;
   cursor: pointer;
 }
-/* 電話をかける前の確認。ロック画面の中からでも、画面いっぱいに出す */
+/* 電話をかける前の確認（OnTop でアプリの枠のいちばん上に出す）。ロック画面より上に */
 .call-confirm {
-  position: fixed;
   z-index: 200;
 }
 .call-confirm .hl-tel {

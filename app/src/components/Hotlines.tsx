@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { HOTLINES, SUPPORT_LINK } from '../data/content';
+import { OnTop } from './ui';
 
 type Hotline = (typeof HOTLINES)[number];
 
@@ -30,22 +31,24 @@ export function Hotlines() {
       </div>
       <p className="small">身近な人に「ちょっと話を聞いて」と送るだけでも大丈夫。命の危険を感じるときは、迷わず 119 に電話してください。</p>
       {call && (
-        <div className="sheet-backdrop center call-confirm" onClick={() => setCall(null)}>
-          <div className="dialog" role="dialog" aria-modal onClick={(e) => e.stopPropagation()}>
-            <div className="dialog-text">
-              <b>{call.name}</b>に電話をかけますか？
-              <div className="hl-tel">📞 {call.tel}</div>
-              <div className="muted small">{call.fee}</div>
+        <OnTop>
+          <div className="sheet-backdrop center call-confirm" onClick={() => setCall(null)}>
+            <div className="dialog" role="dialog" aria-modal onClick={(e) => e.stopPropagation()}>
+              <div className="dialog-text">
+                <b>{call.name}</b>に電話をかけますか？
+                <div className="hl-tel">📞 {call.tel}</div>
+                <div className="muted small">{call.fee}</div>
+              </div>
+              {/* 「電話する」は大きく、先に目に入るように。本物の電話リンクなので、どの端末でも確実にかけられる */}
+              <a className="btn primary big block center" href={`tel:${call.tel.replace(/-/g, '')}`} onClick={() => setCall(null)}>
+                電話する
+              </a>
+              <button type="button" className="btn ghost block" onClick={() => setCall(null)}>
+                やめる
+              </button>
             </div>
-            {/* 「電話する」は大きく、先に目に入るように。本物の電話リンクなので、どの端末でも確実にかけられる */}
-            <a className="btn primary big block center" href={`tel:${call.tel.replace(/-/g, '')}`} onClick={() => setCall(null)}>
-              電話する
-            </a>
-            <button type="button" className="btn ghost block" onClick={() => setCall(null)}>
-              やめる
-            </button>
           </div>
-        </div>
+        </OnTop>
       )}
     </>
   );
