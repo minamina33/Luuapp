@@ -21,7 +21,3 @@ ul { padding-left: 1.3em; }
 .date { margin-top: 32px; font-size: 13px; opacity: .75; }
 a { color: #c2605a; }
 
-/* アプリの中で開いたときは「るうにもどる」をかくす（legal.js） */
-.in-app .back { display: none; }
-.in-app main { padding-top: 8px; }
-.in-app h1 { display: none; }

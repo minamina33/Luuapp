@@ -22,7 +22,8 @@ export function LegalLinks({ sep = '・' }: { sep?: string }) {
         プライバシーポリシー
       </button>
       {page && (
-        <Sheet title={TITLES[page]} onClose={() => setPage(null)} full>
+        // 見出しはページの中に出す（中で利用規約⇔プライバシーポリシーを行き来しても、見出しがずれないように）
+        <Sheet onClose={() => setPage(null)} full>
           <iframe className="legal-frame" src={`./${page}.html`} title={TITLES[page]} />
         </Sheet>
       )}
